@@ -1,94 +1,13 @@
-import word
-import sentence
-import sentiment  
+"""Compatibility launcher for the Text Analyzer Pro CLI."""
 
-def welcome():
-    # Setting up the initial landing screen so it feels like a real app
-    print("=" * 60)
-    print("       📊   T E X T   A N A L Y Z E R   P R O   📊")
-    print("=" * 60)
-    print("         Analyze words, letters, sentences, and emotion.")
-    print("-" * 60)
-    print("") 
+from pathlib import Path
+import sys
 
-    print("Instructions:")
-    print("1. Copy your text.")
-    print("2. Paste it below.")
-    print("3. Press ENTER.")
-    print("")
+_SRC_DIR = Path(__file__).resolve().parent / "src"
+if str(_SRC_DIR) not in sys.path:
+    sys.path.insert(0, str(_SRC_DIR))
 
-    text_input = input("PASTE YOUR TEXT HERE:\n>> ")
-    return text_input
-
-
-def menu():
-   print("\n\n⚙️  ANALYSIS MENU ⚙️")
-   print("-" * 28)
-   print("1. Top 5 Word Frequency")
-   print("2. Letter Frequency (A-Z)")
-   print("3. Sentence Count")
-   print("4. Sentiment Analysis (Local NLP)")
-   print("5. Least 5 Word Frequency")  
-   print("6. Exit")
-
-
-def main():
-    user_text = welcome()
-    
-    if len(user_text.strip()) == 0:
-        print("Error: No text entered. Please restart and paste valid text.")
-        return
-
-    # Main application loop - keeps running until they explicitly choose to exit
-    while True:
-        menu()
-        choice = input("\nSelect an option (1-6): ")
-        
-        if choice == "1":
-            result = word.get_top_words(user_text)
-            print("\nTOP 5 WORDS")
-            for item in result:
-                print(f"'{item[0]}': {item[1]}")
-                
-        elif choice == "2":
-            result = word.get_letter_counts(user_text)
-            print("\nLETTER FREQUENCY")
-            for item in result:
-                print(f"{item[0].upper()}: {item[1]}")
-                
-        elif choice == "3":
-            count = sentence.count_sentences(user_text)
-            top_sent = sentence.get_top_sentences(user_text)
-            
-            print("\nSENTENCE STATS")
-            print(f"Total Sentences: {count}")
-            print("\nTop 3 Most Frequent:")
-            for item in top_sent:
-                print(f"'{item[0].capitalize()}': {item[1]} times")
-                
-        elif choice == "4":
-            print("\n🧠 RUNNING NLP SENTIMENT ANALYSIS...")
-            result = sentiment.analyze_sentiment(user_text)
-            print(f"Result: {result}")
-
-        elif choice == "5":
-            result = word.least_words(user_text)
-            print("\nLEAST 5 WORDS")
-            for item in result:
-                print(f"'{item[0]}': {item[1]}")
-            
-        elif choice == "6":
-            print("Goodbye!")
-            break
-            
-        else:
-            # Catch typos or invalid numbers so the loop doesn't break
-            print("Invalid choice. Please select a number between 1 and 6.")
-            
-        # Pause the terminal so they can actually read the results before the menu redraws
-        input("\nPress Enter to continue...")
-
-
+from text_analyzer.cli.main import main  # noqa: E402
 
 if __name__ == "__main__":
     main()
