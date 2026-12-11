@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "text-analyzer-tool"
+version = "0.2.0"
+description = "Local desktop and CLI text analysis tool for document extraction, word/sentence analytics, and lexicon-based sentiment analysis."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "customtkinter>=5.2.0,<6.0.0",
+    "textblob>=0.18.0,<1.0.0",
+    "pypdf>=5.0.0,<7.0.0",
+    "python-docx>=1.1.0,<2.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0,<10.0.0",
+    "pytest-cov>=5.0.0,<8.0.0",
+    "ruff>=0.6.0,<1.0.0",
+]
+
+[project.scripts]
+text-analyzer-cli = "text_analyzer.cli.main:main"
+text-analyzer-gui = "text_analyzer.gui.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
