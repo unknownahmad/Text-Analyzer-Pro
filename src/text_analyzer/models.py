@@ -85,27 +85,6 @@ class SentimentResult:
 
 
 @dataclass(frozen=True)
-class SentenceSentiment:
-    """Lexicon-based sentiment scores for a single sentence."""
-
-    sentence: str
-    polarity: float
-    subjectivity: float
-    sentiment_label: str
-
-
-@dataclass(frozen=True)
-class SentenceSentimentSummary:
-    """Sentence-level sentiment breakdown and summary counts."""
-
-    sentences: list[SentenceSentiment]
-    positive_count: int
-    negative_count: int
-    neutral_count: int
-    average_polarity: float
-
-
-@dataclass(frozen=True)
 class AnalysisReport:
     """Complete structured report for a text analysis run."""
 
@@ -114,7 +93,6 @@ class AnalysisReport:
     sentences: SentenceAnalysisResult
     sentiment: SentimentResult
     readability: ReadabilityResult
-    sentence_sentiment: SentenceSentimentSummary
     word_limit: int = 5
     sentence_limit: int = 3
     bigram_limit: int = 5

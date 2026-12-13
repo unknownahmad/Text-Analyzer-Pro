@@ -5,10 +5,7 @@ from text_analyzer.core.sentences import analyze_sentences
 from text_analyzer.core.words import analyze_letters, analyze_words
 from text_analyzer.exceptions import AnalysisError, EmptyDocumentError
 from text_analyzer.models import AnalysisReport
-from text_analyzer.sentiment.analyzer import (
-    analyze_sentence_sentiments,
-    analyze_sentiment,
-)
+from text_analyzer.sentiment.analyzer import analyze_sentiment
 
 
 def analyze_text(
@@ -29,7 +26,6 @@ def analyze_text(
     sentences = analyze_sentences(text, limit=sentence_limit)
     readability = analyze_readability(text)
     sentiment = analyze_sentiment(text)
-    sentence_sentiment = analyze_sentence_sentiments(text)
 
     return AnalysisReport(
         words=words,
@@ -37,7 +33,6 @@ def analyze_text(
         sentences=sentences,
         sentiment=sentiment,
         readability=readability,
-        sentence_sentiment=sentence_sentiment,
         word_limit=word_limit,
         sentence_limit=sentence_limit,
         bigram_limit=bigram_limit,
