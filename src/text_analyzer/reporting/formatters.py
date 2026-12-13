@@ -6,7 +6,6 @@ from text_analyzer.models import (
     LetterFrequency,
     ReadabilityResult,
     SentenceAnalysisResult,
-    SentenceSentimentSummary,
     SentimentResult,
     WordAnalysisResult,
     WordFrequency,
@@ -103,27 +102,6 @@ def format_sentiment(result: SentimentResult) -> str:
     )
 
 
-def format_sentence_sentiment_summary(summary: SentenceSentimentSummary) -> str:
-    """Format sentence-level sentiment summary counts and per-sentence scores."""
-    header = "SENTENCE SENTIMENT BREAKDOWN:\n" + "-" * 25
-    lines = [
-        header,
-        (
-            f"Counts: Positive={summary.positive_count}, "
-            f"Negative={summary.negative_count}, Neutral={summary.neutral_count}"
-        ),
-        f"Average Sentence Polarity: {summary.average_polarity:.2f}",
-    ]
-    if summary.sentences:
-        lines.append("")
-        for item in summary.sentences:
-            lines.append(
-                f"[{item.sentiment_label} | pol={item.polarity:.2f}, "
-                f"subj={item.subjectivity:.2f}] {item.sentence}"
-            )
-    return "\n".join(lines)
-
-
 def format_full_report(report: AnalysisReport) -> str:
     """Format a complete AnalysisReport as readable plain text."""
     sections = [
@@ -135,6 +113,5 @@ def format_full_report(report: AnalysisReport) -> str:
         format_sentence_stats(report.sentences),
         format_readability(report.readability),
         format_sentiment(report.sentiment),
-        format_sentence_sentiment_summary(report.sentence_sentiment),
     ]
     return "\n\n".join(sections)

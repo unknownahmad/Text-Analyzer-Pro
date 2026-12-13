@@ -94,38 +94,6 @@ def report_to_csv_rows(report: AnalysisReport) -> list[list[Any]]:
             round(report.sentiment.subjectivity, 4),
             f"{report.sentiment.sentiment_label} | {report.sentiment.subjectivity_label}",
         ],
-        [
-            "sentence_sentiment_summary",
-            "positive_count",
-            "",
-            report.sentence_sentiment.positive_count,
-            "",
-            "Positive",
-        ],
-        [
-            "sentence_sentiment_summary",
-            "negative_count",
-            "",
-            report.sentence_sentiment.negative_count,
-            "",
-            "Negative",
-        ],
-        [
-            "sentence_sentiment_summary",
-            "neutral_count",
-            "",
-            report.sentence_sentiment.neutral_count,
-            "",
-            "Neutral",
-        ],
-        [
-            "sentence_sentiment_summary",
-            "average_polarity",
-            "",
-            round(report.sentence_sentiment.average_polarity, 4),
-            "",
-            "",
-        ],
     ]
 
     for item in report.words.top_words:
@@ -142,18 +110,6 @@ def report_to_csv_rows(report: AnalysisReport) -> list[list[Any]]:
 
     for item in report.sentences.top_sentences:
         rows.append(["top_sentences", "count", item.sentence, item.count, "", ""])
-
-    for item in report.sentence_sentiment.sentences:
-        rows.append(
-            [
-                "sentence_sentiment",
-                "polarity_subjectivity",
-                item.sentence,
-                round(item.polarity, 4),
-                round(item.subjectivity, 4),
-                item.sentiment_label,
-            ]
-        )
 
     return rows
 
