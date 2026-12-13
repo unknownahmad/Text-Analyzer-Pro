@@ -1,7 +1,7 @@
 """Compatibility launcher for the Text Analyzer Pro GUI."""
 
-from pathlib import Path
 import sys
+from pathlib import Path
 
 _SRC_DIR = Path(__file__).resolve().parent / "src"
 if str(_SRC_DIR) not in sys.path:

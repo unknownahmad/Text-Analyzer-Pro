@@ -57,7 +57,7 @@ def _count_bigrams(
         sentence_tokens = tokenize_words(sentence)
         if len(sentence_tokens) < 2:
             continue
-        for first, second in zip(sentence_tokens, sentence_tokens[1:]):
+        for first, second in zip(sentence_tokens, sentence_tokens[1:], strict=False):
             if exclude_stopwords and (first in stop_words or second in stop_words):
                 continue
             counts[f"{first} {second}"] += 1

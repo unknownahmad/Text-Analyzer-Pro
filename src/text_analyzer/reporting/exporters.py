@@ -1,8 +1,8 @@
 """Structured JSON and CSV exporters for AnalysisReport objects."""
 
 import csv
-from dataclasses import asdict
 import json
+from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 

@@ -7,8 +7,8 @@ Limitations:
     occasionally split or merge imperfectly.
 """
 
-from collections import Counter
 import re
+from collections import Counter
 
 from text_analyzer.core.tokenizer import tokenize_words
 from text_analyzer.exceptions import AnalysisError
