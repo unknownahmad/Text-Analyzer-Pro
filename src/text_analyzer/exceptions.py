@@ -19,3 +19,7 @@ class EmptyDocumentError(DocumentReadError):
 
 class AnalysisError(TextAnalyzerError):
     """Raised when text analysis fails or receives invalid arguments."""
+
+
+class ExportError(TextAnalyzerError):
+    """Raised when exporting an analysis report to disk fails."""
