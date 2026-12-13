@@ -1,6 +1,6 @@
 """Typed data models for structured text analysis results."""
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 
 @dataclass(frozen=True)
@@ -12,11 +12,24 @@ class WordFrequency:
 
 
 @dataclass(frozen=True)
+class BigramFrequency:
+    """Frequency count for a two-word sequence."""
+
+    bigram: str
+    count: int
+
+
+@dataclass(frozen=True)
 class WordAnalysisResult:
-    """Most and least frequent non-stop words."""
+    """Word counts, lexical diversity, frequency lists, and bigrams."""
 
     top_words: list[WordFrequency]
     least_words: list[WordFrequency]
+    total_words: int = 0
+    unique_words: int = 0
+    lexical_diversity: float = 0.0
+    average_word_length: float = 0.0
+    top_bigrams: list[BigramFrequency] = field(default_factory=list)
 
 
 @dataclass(frozen=True)
@@ -44,10 +57,21 @@ class SentenceFrequency:
 
 @dataclass(frozen=True)
 class SentenceAnalysisResult:
-    """Sentence count and recurring sentence frequencies."""
+    """Sentence count, average length, and recurring sentence frequencies."""
 
     total_sentences: int
     top_sentences: list[SentenceFrequency]
+    average_sentence_length: float = 0.0
+
+
+@dataclass(frozen=True)
+class ReadabilityResult:
+    """English-focused readability estimates using Flesch formulas."""
+
+    flesch_reading_ease: float
+    flesch_kincaid_grade: float
+    total_syllables: int
+    average_syllables_per_word: float
 
 
 @dataclass(frozen=True)
@@ -68,5 +92,7 @@ class AnalysisReport:
     letters: LetterAnalysisResult
     sentences: SentenceAnalysisResult
     sentiment: SentimentResult
+    readability: ReadabilityResult
     word_limit: int = 5
     sentence_limit: int = 3
+    bigram_limit: int = 5

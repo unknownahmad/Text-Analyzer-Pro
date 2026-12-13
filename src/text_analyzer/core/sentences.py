@@ -10,6 +10,7 @@ Limitations:
 from collections import Counter
 import re
 
+from text_analyzer.core.tokenizer import tokenize_words
 from text_analyzer.exceptions import AnalysisError
 from text_analyzer.models import SentenceAnalysisResult, SentenceFrequency
 
@@ -56,6 +57,31 @@ def _protect_non_boundary_periods(paragraph: str) -> str:
     return protected
 
 
+def _validate_limit(limit: int) -> int:
+    if not isinstance(limit, int) or isinstance(limit, bool) or limit < 1:
+        raise AnalysisError(f"limit must be a positive integer, got {limit!r}.")
+    return limit
+
+
+def _compute_top_sentences(sentences: list[str], limit: int) -> list[SentenceFrequency]:
+    if not sentences:
+        return []
+
+    counts: Counter[str] = Counter()
+    display_forms: dict[str, str] = {}
+    for sentence in sentences:
+        key = sentence.lower()
+        counts[key] += 1
+        if key not in display_forms:
+            display_forms[key] = sentence
+
+    ordered = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
+    return [
+        SentenceFrequency(sentence=display_forms[key], count=count)
+        for key, count in ordered[:limit]
+    ]
+
+
 def split_sentences(text: str) -> list[str]:
     """Split text into sentences while preserving original casing.
 
@@ -85,50 +111,36 @@ def count_sentences(text: str) -> int:
     return len(split_sentences(text))
 
 
-def get_top_sentences(text: str, limit: int = 3) -> list[SentenceFrequency]:
-    """Return the most frequently occurring sentences, preserving first-seen casing."""
-    if not isinstance(limit, int) or isinstance(limit, bool) or limit < 1:
-        raise AnalysisError(f"limit must be a positive integer, got {limit!r}.")
-
+def calculate_average_sentence_length(text: str) -> float:
+    """Return the average sentence length measured in tokenized words."""
     sentences = split_sentences(text)
     if not sentences:
-        return []
+        return 0.0
+    total_sentence_words = sum(len(tokenize_words(sentence)) for sentence in sentences)
+    return total_sentence_words / len(sentences)
 
-    counts: Counter[str] = Counter()
-    display_forms: dict[str, str] = {}
-    for sentence in sentences:
-        key = sentence.lower()
-        counts[key] += 1
-        if key not in display_forms:
-            display_forms[key] = sentence
 
-    ordered = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
-    return [
-        SentenceFrequency(sentence=display_forms[key], count=count)
-        for key, count in ordered[:limit]
-    ]
+def get_top_sentences(text: str, limit: int = 3) -> list[SentenceFrequency]:
+    """Return the most frequently occurring sentences, preserving first-seen casing."""
+    valid_limit = _validate_limit(limit)
+    sentences = split_sentences(text)
+    return _compute_top_sentences(sentences, valid_limit)
 
 
 def analyze_sentences(text: str, limit: int = 3) -> SentenceAnalysisResult:
-    """Compute total sentence count and top recurring sentences."""
+    """Compute sentence count, average length in words, and top recurring sentences."""
+    valid_limit = _validate_limit(limit)
     sentences = split_sentences(text)
-    if not isinstance(limit, int) or isinstance(limit, bool) or limit < 1:
-        raise AnalysisError(f"limit must be a positive integer, got {limit!r}.")
-
     if not sentences:
-        return SentenceAnalysisResult(total_sentences=0, top_sentences=[])
+        return SentenceAnalysisResult(
+            total_sentences=0,
+            top_sentences=[],
+            average_sentence_length=0.0,
+        )
 
-    counts: Counter[str] = Counter()
-    display_forms: dict[str, str] = {}
-    for sentence in sentences:
-        key = sentence.lower()
-        counts[key] += 1
-        if key not in display_forms:
-            display_forms[key] = sentence
-
-    ordered = sorted(counts.items(), key=lambda item: (-item[1], item[0]))
-    top = [
-        SentenceFrequency(sentence=display_forms[key], count=count)
-        for key, count in ordered[:limit]
-    ]
-    return SentenceAnalysisResult(total_sentences=len(sentences), top_sentences=top)
+    total_sentence_words = sum(len(tokenize_words(sentence)) for sentence in sentences)
+    return SentenceAnalysisResult(
+        total_sentences=len(sentences),
+        top_sentences=_compute_top_sentences(sentences, valid_limit),
+        average_sentence_length=total_sentence_words / len(sentences),
+    )

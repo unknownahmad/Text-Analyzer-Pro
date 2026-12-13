@@ -1,5 +1,6 @@
 """Central text analysis service coordinating all core analyzers."""
 
+from text_analyzer.core.readability import analyze_readability
 from text_analyzer.core.sentences import analyze_sentences
 from text_analyzer.core.words import analyze_letters, analyze_words
 from text_analyzer.exceptions import AnalysisError, EmptyDocumentError
@@ -12,16 +13,18 @@ def analyze_text(
     *,
     word_limit: int = 5,
     sentence_limit: int = 3,
+    bigram_limit: int = 5,
 ) -> AnalysisReport:
-    """Run word, letter, sentence, and sentiment analysis on text and return a structured report."""
+    """Run all core NLP, readability, and sentiment analyses and return a structured report."""
     if not isinstance(text, str):
         raise AnalysisError("Input text must be a string.")
     if not text.strip():
         raise EmptyDocumentError("Cannot analyze empty text.")
 
-    words = analyze_words(text, limit=word_limit)
+    words = analyze_words(text, limit=word_limit, bigram_limit=bigram_limit)
     letters = analyze_letters(text)
     sentences = analyze_sentences(text, limit=sentence_limit)
+    readability = analyze_readability(text)
     sentiment = analyze_sentiment(text)
 
     return AnalysisReport(
@@ -29,6 +32,8 @@ def analyze_text(
         letters=letters,
         sentences=sentences,
         sentiment=sentiment,
+        readability=readability,
         word_limit=word_limit,
         sentence_limit=sentence_limit,
+        bigram_limit=bigram_limit,
     )
