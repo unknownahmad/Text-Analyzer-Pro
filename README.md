@@ -78,8 +78,8 @@ All screenshots below show the desktop application analyzing the same manually e
 Create and activate a virtual environment (Python `>= 3.12`), then install the package:
 
 ```bash
-git clone https://github.com/unknownahmad/text-analyzer-tool.git
-cd text-analyzer-tool
+git clone https://github.com/unknownahmad/Text-Analyzer-Pro.git
+cd Text-Analyzer-Pro
 
 python3 -m venv .venv
 source .venv/bin/activate
@@ -198,7 +198,7 @@ GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs Ruff 
 ## Architecture Overview
 
 ```text
-text-analyzer-tool/
+Text-Analyzer-Pro/
 ├── .github/workflows/ci.yml     # CI pipeline (Ruff + pytest on Python 3.12 & 3.14)
 ├── docs/
 │   ├── ARCHITECTURE.md          # Detailed package & concurrency architecture
